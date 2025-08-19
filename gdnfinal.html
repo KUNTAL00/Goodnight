@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ রাত্রি - Good Night</title>
+
+    <!-- Open Graph Metadata for link preview on social media -->
+    <meta property="og:site_name" content="Good Night Wish">
+    <meta property="og:type" content="website">
+    <meta property="og:url" id="ogUrl" content="">
+    <meta property="og:title" id="ogTitle" content="">
+    <meta property="og:description" content="🌙 আপনার প্রিয়জনকে পাঠান শুভ রাত্রির শুভেচ্ছা।">
+    <meta property="og:image" content="https://placehold.co/1200x630/1C1E42/fff?text=Good+Night">
+
+    <!-- Google Font for Bengali text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --night-gradient: linear-gradient(135deg, #1C1E42, #4A2B68, #8E44AD);
+            --text-gradient: linear-gradient(45deg, #FFC0CB, #E0BBE4, #957DAD);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --shadow-light: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --shadow-dark: 0 15px 45px rgba(0, 0, 0, 0.25);
+            --text-color-primary: #333;
+            --text-color-secondary: #555;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: var(--night-gradient);
+            background-size: 200% 200%;
+            animation: backgroundShift 15s ease infinite;
+            color: var(--text-color-primary);
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-wrapper {
+            flex: 1; /* Push footer ad at the bottom */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-shapes > div {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .floating-shapes > div:nth-child(1){width:50px;height:50px;top:10%;left:20%;animation-duration:18s;animation-delay:2s;}
+        .floating-shapes > div:nth-child(2){width:30px;height:30px;top:50%;left:80%;animation-duration:25s;animation-delay:5s;}
+        .floating-shapes > div:nth-child(3){width:70px;height:70px;top:70%;left:40%;animation-duration:22s;animation-delay:8s;}
+        .floating-shapes > div:nth-child(4){width:40px;height:40px;top:30%;left:60%;animation-duration:19s;animation-delay:1s;}
+        .floating-shapes > div:nth-child(5){width:60px;height:60px;top:85%;left:15%;animation-duration:23s;animation-delay:4s;}
+
+        @keyframes float {
+            0%,100%{transform:translateY(0) rotate(0deg);opacity:0.8;}
+            50%{transform:translateY(-50px) rotate(180deg);opacity:0.5;}
+        }
+
+        @keyframes backgroundShift {
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+
+        .wish-container {
+            background: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-image {
+            width: 100%; max-width: 300px;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: block;
+            margin-left: auto; margin-right: auto;
+        }
+
+        .wish-text {
+            font-size: 1.8rem; font-weight: 700;
+            margin: 0 0 .5rem;
+            background-image: var(--text-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: textGradientFlow 5s ease-in-out infinite;
+        }
+
+        @keyframes textGradientFlow {
+            0%,100%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+        }
+
+        .dynamic-name {
+            font-size: 1.2rem;
+            color: var(--text-color-secondary);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .dynamic-name.visible{opacity:1;}
+
+        .input-container{margin-bottom:1.5rem;}
+        .name-input {
+            width:100%;padding:10px 15px;
+            border:1px solid #ddd;border-radius:10px;
+        }
+
+        .button-group{display:flex;flex-direction:column;gap:1rem;}
+        @media(min-width:480px){.button-group{flex-direction:row;justify-content:space-between;flex-wrap:wrap;}}
+
+        .btn{flex:1;padding:12px 20px;border:none;border-radius:10px;color:white;font-weight:700;cursor:pointer;}
+        .btn-whatsapp{background:#25D366;}
+        .btn-copy{background:#36a4eb;}
+        .btn-preview{background:#f7ce44;color:#333;}
+
+        .footer-note{margin-top:1.5rem;font-size:.85rem;color:#777;text-align:center;}
+
+        .message-box {
+            position: fixed;top: 20px;left: 50%;transform: translateX(-50%);
+            background: #333;color:#fff;padding:15px 25px;border-radius:8px;
+            z-index:1000;opacity:0;transition:.5s;
+        }
+        .message-box.show{opacity:1;}
+
+        footer {
+            background: #111;
+            text-align: center;
+            padding: 10px 0;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div></div><div></div><div></div><div></div><div></div>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="wish-container">
+            <img src="goodnight.gif" class="hero-image" alt="Night scene" 
+                 onerror="this.src='https://placehold.co/300x200/1C1E42/fff?text=Good+Night';">
+            <h1 class="wish-text">🌙 শুভ রাত্রি, ভালো ঘুম হোক</h1>
+            <p class="dynamic-name" id="userNameDisplay"></p>
+
+            <div class="input-container">
+                <input type="text" id="nameInput" class="name-input" placeholder="আপনার নাম লিখুন...">
+            </div>
+            <div class="button-group">
+                <button class="btn btn-whatsapp" id="whatsappBtn">WhatsApp Share</button>
+                <button class="btn btn-copy" id="copyBtn">Copy Link</button>
+                <button class="btn btn-preview" id="previewBtn">Preview</button>
+            </div>
+            <p class="footer-note">
+                💡 লিংকের শেষে <code>?name=আপনারনাম</code> দিলে সেই নামে উইশ দেখাবে<br>
+                <span style="font-size: 0.75rem; color: #999;">Powered by Cyflour</span>
+            </p>
+        </div>
+    </div>
+
+    <div id="messageBox" class="message-box"></div>
+
+    <footer>
+      <script type="text/javascript">
+        atOptions = {
+          'key' : 'b43b9d84d3af9dfe1df23e5ab8e0d421',
+          'format' : 'iframe',
+          'height' : 60,
+          'width' : 468,
+          'params' : {}
+        };
+      </script>
+      <script type="text/javascript" src="//www.highperformanceformat.com/b43b9d84d3af9dfe1df23e5ab8e0d421/invoke.js"></script>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const userNameDisplay=document.getElementById('userNameDisplay');
+        const nameInput=document.getElementById('nameInput');
+        const whatsappBtn=document.getElementById('whatsappBtn');
+        const copyBtn=document.getElementById('copyBtn');
+        const previewBtn=document.getElementById('previewBtn');
+        const messageBox=document.getElementById('messageBox');
+        const ogTitleMeta=document.getElementById('ogTitle');
+        const ogUrlMeta=document.getElementById('ogUrl');
+
+        function getUrlParameter(name){
+          name=name.replace(/[\[]/,'\\[').replace(/[\]]/,'\\]');
+          const regex=new RegExp('[\\?&]'+name+'=([^&#]*)');
+          const results=regex.exec(location.search);
+          return results===null?'':decodeURIComponent(results[1].replace(/\+/g,' '));
+        }
+        function showMessage(text){
+          messageBox.textContent=text;
+          messageBox.classList.add('show');
+          setTimeout(()=>{messageBox.classList.remove('show');},2000);
+        }
+        function generateLink(name){
+          const baseUrl=window.location.origin+window.location.pathname;
+          return `${baseUrl}?name=${encodeURIComponent(name)}`;
+        }
+
+        const urlName=getUrlParameter('name');
+        const defaultName="প্রিয় বন্ধু";
+        const displayName=urlName||defaultName;
+        userNameDisplay.textContent="— "+displayName;
+        userNameDisplay.classList.add('visible');
+        nameInput.value=urlName;
+        ogTitleMeta.content=`🌙 শুভ রাত্রি ${displayName}`;
+        ogUrlMeta.content=generateLink(displayName);
+
+        copyBtn.addEventListener('click',async()=>{
+          const name=nameInput.value||defaultName;
+          const shareLink=generateLink(name);
+          try{
+            await navigator.clipboard.writeText(shareLink);
+            showMessage('লিংক কপি করা হয়েছে!');
+          }catch(err){
+            const tempInput=document.createElement('textarea');
+            tempInput.value=shareLink;document.body.appendChild(tempInput);
+            tempInput.select();document.execCommand('copy');document.body.removeChild(tempInput);
+            showMessage('লিংক কপি করা হয়েছে!');
+          }
+        });
+        whatsappBtn.addEventListener('click',()=>{
+          const name=nameInput.value||defaultName;
+          const shareLink=generateLink(name);
+          const message=`🌙 শুভ রাত্রি ${name}!\nভালো ঘুম হোক 🌼\n${shareLink}`;
+          window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`,'_blank');
+        });
+        previewBtn.addEventListener('click',()=>{
+          const name=nameInput.value||'';
+          window.location.href=generateLink(name);
+        });
+      });
+    </script>
+</body>
+</html>
